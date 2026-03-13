@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1Slide Design - Đặt dịch vụ PowerPoint</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Inter',sans-serif;margin:0;background:#f4f6fb;color:#1f2937}
+header{background:linear-gradient(135deg,#6366f1,#4f46e5);color:white;padding:60px 20px;text-align:center}
+header h1{margin:0;font-size:38px}
+header p{opacity:0.9;margin-top:10px}
+.container{max-width:1000px;margin:auto;padding:30px}
+.card{background:white;border-radius:14px;padding:30px;margin-bottom:25px;box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+h2{margin-top:0}
+.price-table{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.price{border:1px solid #e5e7eb;padding:20px;border-radius:12px;text-align:center}
+.price h3{margin-top:0}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;margin-bottom:15px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;display:block;font-family: inherit;}
+button{background:#4f46e5;color:white;border:none;padding:14px 20px;border-radius:10px;font-size:16px;cursor:pointer;width:100%}
+button:hover{background:#4338ca}
+.total-box{background:#eef2ff;padding:15px;border-radius:10px;margin-bottom:15px;font-weight:600}
+footer{text-align:center;padding:30px;color:#6b7280}
+
+/* DẤU * ĐỎ CHO CÁC Ô BẮT BUỘC */
+label.required::after {
+    content: " *";
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* HỆ THỐNG HỖ TRỢ BÊN PHẢI */
+.support-fixed {
+    position: fixed; bottom: 20px; right: 20px; 
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px; z-index: 1000;
+}
+.support-fixed button {
+    border: none; background: #4f46e5; color: white; padding: 10px 16px; 
+    border-radius: 50px; font-size: 13px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    cursor: pointer; font-family: inherit; font-weight: 600; width: auto;
+}
+.support-fixed button.zalo-copy { background: #0ea5e9; }
+
+.hotline-btn {
+    background: #ef4444 !important; color: white !important; padding: 10px 16px;
+    border-radius: 50px; font-size: 13px; font-weight: 600; text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 5px;
+}
+
+#toast {
+    visibility: hidden; min-width: 200px; background-color: #333; color: #fff;
+    text-align: center; border-radius: 8px; padding: 12px; position: fixed;
+    z-index: 1001; left: 50%; bottom: 30px; transform: translateX(-50%);
+    font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+#toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2s; }
+@keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+@keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+</style>
+</head>
+<body>
+
+<header>
+<h1>1Slide Design</h1>
+<p>Dịch vụ thiết kế PowerPoint chuyên nghiệp cho sinh viên & doanh nghiệp</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Bảng Giá</h2>
+<div class="price-table">
+<div class="price">
+<h3>Basic</h3>
+<p>Thiết kế slide + animation</p>
+<p><strong>8.000đ / slide</strong></p>
+</div>
+<div class="price">
+<h3>Standard</h3>
+<p>Thiết kế slide + Morph </p>
+<p><strong>15.000đ / slide</strong></p>
+</div>
+<div class="price">
+<h3>Premium</h3>
+<p>Thiết kế + Morph + animation </p>
+<p><strong>30.000đ / slide</strong></p>
+</div>
+<div class="price">
+<h3>Fix</h3>
+<p>Sửa lỗi nhỏ / chỉnh nhanh</p>
+<p><strong>3.000đ / slide</strong></p>
+</div>
+</div>
+<p style="margin-top: 15px; font-size: 14px; color: #6b7280; font-style: italic;">* Nếu như bạn cần làm gấp trong vòng <24h hãy liên hệ đến số hotline *</p>
+</div>
+
+<div class="card">
+<h2>Đặt Dịch Vụ</h2>
+<form action="https://formsubmit.co/1slidedesign@gmail.com" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="DỊCH VỤ MỚI TỪ 1SLIDE DESIGN">
+    <input type="hidden" name="_captcha" value="false">
+
+    <label class="required">Tên của bạn</label>
+    <input type="text" name="Tên khách hàng" required 
+           oninvalid="this.setCustomValidity('không được để trống ô này')" 
+           oninput="this.setCustomValidity('')">
+
+    <label class="required">Email liên hệ</label>
+    <input type="email" name="Email khách" required 
+           oninvalid="this.setCustomValidity('không được để trống ô này')" 
+           oninput="this.setCustomValidity('')">
+
+    <label class="required">Số lượng slide</label>
+    <input type="number" id="slides" name="Số lượng slide" required min="1" 
+           oninvalid="this.setCustomValidity('không được để trống ô này')" 
+           oninput="this.setCustomValidity('')">
+
+    <label class="required">Chọn gói dịch vụ</label>
+    <select id="package" name="Gói dịch vụ" required 
+            oninvalid="this.setCustomValidity('không được để trống ô này')" 
+            oninput="this.setCustomValidity('')">
+        <option value="">-- Chọn gói dịch vụ --</option>
+        <option value="3000">Fix - 3k</option>
+        <option value="8000">Basic - 8k</option>
+        <option value="15000">Standard - 15k</option>
+        <option value="30000">Premium - 30k</option>
+    </select>
+
+    <div class="total-box">Tổng giá dự kiến: <span id="total">0</span> VNĐ</div>
+
+    <label class="required">Deadline (Ngày cần hoàn thành)</label>
+    <input type="date" name="Hạn chót (Deadline)" required 
+           oninvalid="this.setCustomValidity('không được để trống ô này')" 
+           oninput="this.setCustomValidity('')">
+
+    <label>Tải file PowerPoint / tài liệu (Nếu có)</label>
+    <input type="file" name="File đính kèm">
+
+    <label class="required">Mô tả yêu cầu chi tiết</label>
+    <textarea name="Yêu cầu chi tiết" rows="5" required 
+              placeholder="Hãy mô tả thật chi tiết để bọn mình có thể hỗ trợ bạn tốt nhất có thể ❤️"
+              oninvalid="this.setCustomValidity('không được để trống ô này')" 
+              oninput="this.setCustomValidity('')"></textarea>
+
+    <button type="submit">Gửi Yêu Cầu</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Liên hệ</h2>
+<p>Email: 1slidedesign@gmail.com</p>
+<p>Fanpage: 1Slide Design</p>
+<p>Zalo: 0867598626</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 1Slide Design</p>
+</footer>
+
+<div id="toast">Đã copy thành công!</div>
+
+<div class="support-fixed">
+    <button type="button" onclick="copyInfo('https://www.facebook.com/people/1Slide-Design/61578826550287/', 'Link Fanpage')"> Fanpage </button>
+    <button type="button" class="zalo-copy" onclick="copyInfo('0867598626', 'Số Zalo')"> Zalo </button>
+    <a href="tel:0867598626" class="hotline-btn" title="Gọi hotline ngay">
+        Hotline 📞: 0867598626
+    </a>
+</div>
+
+<script>
+const slidesInput=document.getElementById('slides');
+const packageSelect=document.getElementById('package');
+const totalBox=document.getElementById('total');
+
+function calculate(){
+const slides=parseInt(slidesInput.value)||0;
+const price=parseInt(packageSelect.value)||0;
+const total=slides*price;
+totalBox.innerText=total.toLocaleString();
+}
+
+slidesInput.addEventListener('input',calculate);
+packageSelect.addEventListener('change',calculate);
+
+function copyInfo(content, label) {
+    navigator.clipboard.writeText(content).then(() => {
+        const toast = document.getElementById("toast");
+        toast.innerText = "Đã copy " + label + "!";
+        toast.className = "show";
+        setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2500);
+    });
+}
+</script>
+
+</body>
+</html>
